@@ -17,6 +17,11 @@ EXCLUDE = ("tkinter", "unittest", "pydoc", "doctest", "xmlrpc", "email", "http",
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):          # 한글을 못 쓰는 콘솔(cp1252 등)에서도 죽지 않게
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     if sys.version_info < (3, 12):
         sys.exit("Python 3.12 이상이 필요합니다.")
     try:
